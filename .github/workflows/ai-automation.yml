@@ -1,0 +1,28 @@
+name: AI Hybrid Automation
+
+on:
+  workflow_dispatch: # این خط به شما اجازه می‌دهد Workflow را دستی اجرا کنید
+  # می‌توانید تریگرهای دیگری مثل push یا issues نیز اضافه کنید
+  # issues:
+  #   types: [opened]
+
+jobs:
+  run-ai-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run AI Agent Script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python ai_agent.py
